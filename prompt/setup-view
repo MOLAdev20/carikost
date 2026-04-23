@@ -1,0 +1,16 @@
+Buatkan dokumen plan di ./setup-view-kos.md
+
+Tujaun (scope):
+Membuat tampilan (view) untuk input data dan menampilkan data kost yang telah diinput beserta kriterianya ke tabel kost dengan integrasi api dari api/
+
+Ketentuan:
+- View dibangun dengan tailwind css dan React JS
+- View ada di client/App.jsx
+- Konsep view:
+ - Warna putih (dominan) dan biru
+ - Style modern, minimalist, clean
+ - Ada topbar beserta nama aplikasi (Carikost)
+ - Dibawah topbar ada bagian konten yang menampilkan tata letak data kost dengan layout grid 1*4, 
+ - Tiap data kost dibungkus card shadow
+ - Ada modal `Tambah Kost` yang berisi form input data kost (modal pop up dengan efek animasi smooth). Latar belakang modal jika sedang pop up itu blur.
+ - Tombol Tambah Kost untuk memicu modal `Tambah Kost` terbuka

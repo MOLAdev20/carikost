@@ -1,0 +1,181 @@
+package handlers
+
+import (
+	"database/sql"
+	"encoding/json"
+	"net/http"
+)
+
+type Response struct {
+	Status string `json:"status"`
+	Message string `json:"message"`
+	Data any `json:"data"`
+}
+
+type Kosts struct{
+	ID int `json:"id"`
+	KostName string `json:"kost_name"`
+	Address string `json:"address"`
+	Price int `json:"price"`
+	Distance int `json:"distance"`
+	Wide int `json:"wide"`
+	Facility int `json:"facility"`
+	Security int `json:"security"`
+	CreatedAt *string `json:"created_at"`
+	UpdatedAt *string `json:"updated_at"`
+}
+
+func GetData(db *sql.DB) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request){
+		w.Header().Set("Content-Type", "application/json")
+
+		rows, err := db.Query("SELECT id, kost_name, address, price, distance, wide, facility, security, created_at, updated_at FROM kost")
+
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			json.NewEncoder(w).Encode(&Response{
+				Status: "internal-server-error",
+				Message: "error reading database",
+			})
+			return
+		}
+
+		defer rows.Close()
+
+		var kosts []Kosts = []Kosts{}
+
+		for rows.Next() {
+			var k Kosts
+
+			err := rows.Scan(&k.ID, &k.KostName, &k.Address, &k.Price, &k.Distance, &k.Wide, &k.Facility, &k.Security, &k.CreatedAt, &k.UpdatedAt)
+
+			if err != nil {
+				w.WriteHeader(http.StatusInternalServerError)
+				json.NewEncoder(w).Encode(&Response{
+					Status: "internal-server-error",
+					Message: "error scan data from table kost",
+					Data: err.Error(),
+				})
+				return
+			}
+
+			kosts = append(kosts, k)
+		}
+
+	
+		w.WriteHeader(http.StatusOK)
+	
+		json.NewEncoder(w).Encode(&Response{
+			Status: "success",
+			Message: "data berhasil diambil",
+			Data: kosts,
+		})
+	}
+}
+
+func InsertData(db *sql.DB) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request){
+		
+		w.Header().Set("Content-Type", "application/json")
+
+		if r.Method != http.MethodPost {
+			w.WriteHeader(http.StatusNotFound)
+			json.NewEncoder(w).Encode(&Response{
+				Status: "not-found",
+				Message: "request method POST not found",
+			})
+			return 
+		}
+
+		var k Kosts
+		err := json.NewDecoder(r.Body).Decode(&k)
+
+		if err != nil {
+			w.WriteHeader(http.StatusBadRequest)
+			json.NewEncoder(w).Encode(&Response{
+				Status: "bad-request",
+				Message: "your json request is bad!",
+			})
+			return
+		}
+
+		var query string = `INSERT INTO kost (kost_name, address, price, distance, wide, facility, security) VALUES(?, ?, ?, ?, ?, ?, ?)`
+
+		_, err = db.Exec(query, &k.KostName, &k.Address, &k.Price, &k.Distance, &k.Wide, &k.Facility, &k.Security)
+
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			json.NewEncoder(w).Encode(&Response{
+				Status: "internal-server-error",
+				Message: "sql query has an issue",
+			})
+			return
+		}
+
+		w.WriteHeader(http.StatusCreated)
+
+		json.NewEncoder(w).Encode(&Response{
+			Status: "success",
+			Message: "success insert data",
+			Data: k,
+		})
+	}
+}
+
+func UpdateData(db *sql.DB) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request){
+		w.Header().Set("Content-Type", "application/json")
+
+		if r.Method != http.MethodPut {
+			w.WriteHeader(http.StatusMethodNotAllowed)
+			json.NewEncoder(w).Encode(&Response{
+				Status: "method-not-allowed",
+				Message: "Your requested method is not allowed",
+			})
+			return
+		}
+
+		id := r.URL.Query().Get("id")
+
+		query := `UPDATE kost SET kost_name = ?, address = ?, price = ?, distance = ?, wide = ?, facility = ?, security = ?, updated_at = NOW() WHERE id = ?`
+
+		var k Kosts
+		err := json.NewDecoder(r.Body).Decode(&k)
+		if err != nil {
+			w.WriteHeader(http.StatusBadRequest)
+			json.NewEncoder(w).Encode(&Response{
+				Status: "bad-request",
+				Message: "your json is messed up and trash!",
+			})
+			return
+		}
+
+		execQuery, err := db.Exec(query, k.KostName, k.Address, k.Price, k.Distance, k.Wide, k.Facility, k.Security, id)
+
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			json.NewEncoder(w).Encode(&Response{
+				Status: "internal-server-error",
+				Message: "execution (update) query has an issue",
+			})
+			return
+		}
+
+		affectedRows, _ := execQuery.RowsAffected()
+		if affectedRows == 0 {
+			w.WriteHeader(http.StatusBadRequest)
+			json.NewEncoder(w).Encode(&Response{
+				Status: "bad-request",
+				Message: "no data updated!",
+			})
+			return
+		}
+
+		w.WriteHeader(http.StatusOK)
+		json.NewEncoder(w).Encode(&Response{
+			Status: "success",
+			Message: "Data updated successfully",
+		})
+
+	}
+}

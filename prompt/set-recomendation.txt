@@ -1,0 +1,19 @@
+Buatkan dokumen plan di ./setup-recomendation-interface.md
+
+Tujaun (scope):
+Menampilkan data urutan perbandingan kos dari yang paling rekomended sampai yang non rekomended.
+
+Ketentuan:
+
+- Setelah beberapa data kos di pilih kemudian Saat tombol "bandingkan" di klik, maka akan memicu hal berikut ini:
+
+  - Modal akan terbuka
+  - Modal akan menampilkan beberapa data kos dari atas ke bawah sesuai urutan dengan setiap card ada bordernya.
+  - Data perbandingan kos di dapatkan dari api POST /compare dengan bentuk request data: {
+    "ids":[1,2,3,4]
+  }
+  - Urutan nomor 1, 2 dan 3 diberikan tanda pin sebagai penanda kalo mereka adalah bagian yang rekomen
+  
+
+notes:
+- Kerjakan requirement sesuai scope dan context. Tempatkan diri anda sebagai technical architect / PM / senior fullstack developer. Buat dokumen plan ini dengan Instruksi high level, jangan low level atau detail karena document planning ini akan diimplementasikan oleh junior fullstack programmer atau Program AI Model yang murah

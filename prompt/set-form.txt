@@ -1,0 +1,53 @@
+Buatkan dokumen plan di ./setup-form.md
+
+Tujaun (scope):
+Ubah form untuk tambah kost sesuai pada kriteria yang dijelaskan
+
+Ketentuan:
+
+- Ubah form untuk tambah kost sesuai kriteria berikut di bawah, tanpa mengubah desain, style, nuansa, layout dan sebagainya!.
+
+- Kriteria Input dari User:
+ - kost_name: label "Nama Kos", TEXT, required
+ - address: label "Alamat Kos", TEXTAREA, required
+ - price: label "Harga Sewa", Select Option, {
+  [label: label "Sangat Mahal (> Rp 1.500.000)" , value: 1]
+  [label: label "Mahal (Rp 1.200.000 - Rp 1.500.000)" , value: 2]
+  [label: label "Cukup (Rp 900.000 - Rp 1.200.000)" , value: 3]
+  [label: label "Murah (Rp 600.000 - Rp 900.000)" , value: 4]
+  [label: label "Sangat Murah (< Rp 600.000)" , value: 5]
+ }
+ - distance: label "Jarak ke Kampus/Tempat Kerja", Select Option, {
+  [label: label "Sangat Jauh (> 5 Km)" , value: 1]
+  [label: label "Jauh (3 - 5 Km)" , value: 2]
+  [label: label "Cukup (1 - 3 Km)" , value: 3]
+  [label: label "Dekat (500 M - 1 Km)" , value: 4]
+  [label: label "Sangat Dekat (< 500 M)" , value: 5]
+ }
+ - wide: label "Luas Kamar", Select Option, {
+  [label: label "Sangat Sempit (< 6 m2)" , value: 1]
+  [label: label "Sempit (< 6 m2 - 9 m2)" , value: 2]
+  [label: label "Standar (9 m2 - 12 m2)" , value: 3]
+  [label: label "Luas (12 m2 - 16 m2)" , value: 4]
+  [label: label "Sangat Luas (> 16 m2)" , value: 5]
+ }
+ - security: label "Tingkat Keamanan", Select Option, {
+  [label: label "⭐️ Kurang" , value: 1]
+  [label: label "⭐️⭐️ Biasa/Standar" , value: 2]
+  [label: label "⭐️⭐️⭐️ Cukup" , value: 3]
+  [label: label "⭐️⭐️⭐️⭐️ Aman" , value: 4]
+  [label: label "⭐️⭐️⭐️⭐️⭐️ Sangat Aman" , value: 5]
+ }
+ - facility: label "Kelengkapan Fasilitas", Select Option, {
+  [label: label "⭐️ Sangat Minim" , value: 1]
+  [label: label "⭐️⭐️ Minim" , value: 2]
+  [label: label "⭐️⭐️⭐️ Biasa/Standar" , value: 3]
+  [label: label "⭐️⭐️⭐️⭐️ Lengkap" , value: 4]
+  [label: label "⭐️⭐️⭐️⭐️⭐️ Sangat Lengkap" , value: 5]
+ }
+
+- Buatkan edit data kosan dengan mekanisme pada saat tombol edit pada card di klik, maka akan menampilkan modal edit dengan isian form yang sama dengan modal create namun, valu dari inputannya sudah disediakan berdasarkan api yang ada
+- Tambahkan juga button hapus dengan konfirmasi, lalu proses hapus dioper ke api yang sudah disediakan
+
+notes:
+- Kerjakan requirement sesuai scope dan context. Tempatkan diri anda sebagai technical architect / PM / senior fullstack developer. Buat dokumen plan ini dengan Instruksi high level, jangan low level atau detail karena document planning ini akan diimplementasikan oleh junior fullstack programmer atau Program AI Model yang murah
